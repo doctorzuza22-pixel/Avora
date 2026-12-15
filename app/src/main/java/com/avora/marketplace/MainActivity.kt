@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items as lazyItems
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -72,6 +74,13 @@ class MainActivity : ComponentActivity() {
 }
 
 private data class Category(val name: String, val symbol: String, val description: String)
+private data class SampleListing(val name: String, val detail: String, val price: String, val picture: String)
+
+private val sampleListings = listOf(
+    SampleListing("The Burger Spot", "Classic burger & chips", "From R89", "🍔"),
+    SampleListing("Mamma Mia Pizza", "Freshly baked pizza", "From R110", "🍕"),
+    SampleListing("Green Bowl Kitchen", "Fresh meals & bowls", "From R75", "🥗")
+)
 
 @Composable
 private fun AvoraMark(modifier: Modifier = Modifier) {
@@ -101,7 +110,7 @@ private fun AvoraMark(modifier: Modifier = Modifier) {
 private fun AvoraHome() {
     val categories = listOf(
         Category("Food", "🍴", "Restaurants & delivery"),
-        Category("Stays", "⌂", "Hotels & accommodation"),
+        Category("Hotels & Stays", "⌂", "Hotels & lodging"),
         Category("Shop", "▣", "Groceries & shopping"),
         Category("Travel", "✈", "Transport & rentals"),
         Category("Experiences", "★", "Events & activities"),
@@ -124,7 +133,7 @@ private fun AvoraHome() {
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AvoraMark(Modifier.size(39.dp))
-                    Text("vora", fontSize = 31.sp, fontWeight = FontWeight.Medium, color = White, letterSpacing = 0.5.sp)
+                    Text("AVORA", fontSize = 31.sp, fontWeight = FontWeight.Medium, color = White, letterSpacing = 0.5.sp)
                 }
                 Text("SOUTH AFRICA", fontSize = 9.sp, color = Emerald, letterSpacing = 2.sp, fontWeight = FontWeight.SemiBold)
             }
@@ -147,7 +156,7 @@ private fun AvoraHome() {
                     textStyle = androidx.compose.ui.text.TextStyle(color = White, fontSize = 14.sp),
                     decorationBox = { inner ->
                         Box {
-                            if (search.isEmpty()) Text("What are you looking for?", color = SoftWhite, fontSize = 14.sp)
+                            if (search.isEmpty()) Text("Search categories...", color = SoftWhite, fontSize = 14.sp)
                             inner()
                         }
                     }
@@ -162,8 +171,8 @@ private fun AvoraHome() {
             Spacer(Modifier.height(13.dp))
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
-                modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(bottom = 14.dp),
+                modifier = Modifier.height(220.dp),
+                contentPadding = PaddingValues(bottom = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -189,8 +198,45 @@ private fun AvoraHome() {
                     }
                 }
             }
+            Spacer(Modifier.height(7.dp))
+            Text("POPULAR PICKS", fontSize = 10.sp, color = SoftWhite, letterSpacing = 2.sp, fontWeight = FontWeight.Bold)
+            Text("A preview of what you can discover", fontSize = 12.sp, color = White, modifier = Modifier.padding(top = 3.dp, bottom = 8.dp))
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = PaddingValues(end = 4.dp),
+                modifier = Modifier.height(133.dp)
+            ) {
+                lazyItems(sampleListings) { listing ->
+                    Card(
+                        modifier = Modifier.size(width = 176.dp, height = 128.dp),
+                        shape = RoundedCornerShape(15.dp),
+                        colors = CardDefaults.cardColors(containerColor = Tile),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                    ) {
+                        Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.SpaceBetween) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                                Box(
+                                    Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF183B2A)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(listing.picture, fontSize = 27.sp)
+                                }
+                                Column {
+                                    Text(listing.name, color = White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                    Text(listing.detail, color = SoftWhite, fontSize = 9.sp)
+                                }
+                            }
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                                Text(listing.price, color = Emerald, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Text("SAMPLE", color = SoftWhite, fontSize = 8.sp, letterSpacing = 1.sp)
+                            }
+                        }
+                    }
+                }
+            }
+            Text("Illustrative demo listings — not live merchants or prices.", color = SoftWhite, fontSize = 9.sp, modifier = Modifier.padding(top = 2.dp, bottom = 7.dp))
             if (selected != "Home") {
-                Text("$selected listings will appear here as approved local partners join AVORA.", color = Emerald, fontSize = 11.sp, modifier = Modifier.padding(bottom = 9.dp))
+                Text("$selected selected. Live listings will appear as approved partners join AVORA.", color = Emerald, fontSize = 11.sp, modifier = Modifier.padding(bottom = 7.dp))
             }
             Row(
                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xFF101A15)).padding(vertical = 14.dp),
